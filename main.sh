@@ -3,14 +3,16 @@
 
 export LC_ALL=C   # makes [a-zA-Z] mean ASCII letters only
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DB_ROOT="$SCRIPT_DIR/databases"
+# Move into the project folder, so every relative path starts from here
+cd "$(dirname "$0")" || exit 1
 
-source "$SCRIPT_DIR/display.sh"
-source "$SCRIPT_DIR/validation.sh"
-source "$SCRIPT_DIR/record_manager.sh"
-source "$SCRIPT_DIR/table_manager.sh"
-source "$SCRIPT_DIR/database_manager.sh"
+DB_ROOT="databases"
+
+source ./display.sh
+source ./validation.sh
+source ./record_manager.sh
+source ./table_manager.sh
+source ./database_manager.sh
 
 main() {
     mkdir -p "$DB_ROOT" || { print_error "Cannot create $DB_ROOT"; exit 1; }
