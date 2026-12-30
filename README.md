@@ -49,188 +49,98 @@ The application supports the following operations on table records:
 The application stores databases inside a dedicated `databases` directory located relative to the project script.
 
 Each database is represented as a directory, and each table has its own directory containing metadata and raw data files.
+# Bash Shell Script DBMS
 
-### Directory Structure
+A menu-based command-line Database Management System written in Bash. It stores databases, tables and records as directories and files on disk.
 
-```text
-BashDBMS/
-│
-├── main.sh
-├── database_manager.sh
-├── table_manager.sh
-├── record_manager.sh
-├── validation.sh
-├── display.sh
-│
-└── databases/
-    │
-    ├── University/
-    │   ├── Students/
-    │   │   ├── metadata
-    │   │   └── data.csv
-    │   │
-    │   └── Courses/
-    │       ├── metadata
-    │       └── data.csv
-    │
-    └── Company/
-        └── Employees/
-            ├── metadata
-            └── data.csv
-```
+## Requirements
 
-### Metadata Structure
+- Bash
+- Standard Unix tools: `awk`, `mkdir`, `rm`, `mv`, `touch`, `dirname`, `basename`
 
-Each table has a metadata file that stores its schema information:
-
-- Table name.
-- Number of columns.
-- Column names.
-- Column data types.
-- Primary key information.
-
-Example:
-
-```text
-TABLE_NAME=Students
-COLUMN_COUNT=3
-COLUMN_NAMES=ID,Name,Age
-COLUMN_TYPES=INT,STRING,INT
-PRIMARY_KEY=ID
-```
-
-### Data Storage
-
-Table records are stored in CSV files.
-
-Example `data.csv`:
-
-```csv
-1,Ahmed,22
-2,Mona,21
-3,Omar,23
-```
-
-**Primary Key Constraint:** The first column of every table is considered its primary key and is used to uniquely identify records, particularly during delete and update operations.
-
-## Application Menus
-
-### Main Menu
-
-```text
-=================================
-           BASH DBMS
-=================================
-
-1. Create Database
-2. List Databases
-3. Connect To Database
-4. Drop Database
-5. Exit
-
-Choose an option:
-```
-
-### Database Menu
-
-```text
-=================================
-       DATABASE: University
-=================================
-
-1. Create Table
-2. List Tables
-3. Drop Table
-4. Insert Into Table
-5. Select From Table
-6. Delete From Table
-7. Update Row
-8. Back To Main Menu
-
-Choose an option:
-```
-
-## Technologies Used
-
-- **Bash:** Main programming and scripting language.
-- **Linux Shell Utilities:** File system operations and text processing.
-- **CSV:** Storage format for table records.
-- **File System:** Persistent storage for databases and tables.
-
-## Getting Started
-
-### Prerequisites
-
-- Linux or a Unix-like operating system.
-- Bash shell.
-- Standard command-line utilities such as `awk`, `sed`, `grep`, and `find`.
-
-### Installation
-
-1. Clone the repository:
+## How to Run
 
 ```bash
-git clone <repository-url>
-```
-
-2. Navigate to the project directory:
-
-```bash
-cd BashDBMS
-```
-
-3. Give execution permission to the main script:
-
-```bash
-chmod +x main.sh
-```
-
-4. Run the application:
-
-```bash
+cd DBMS_using_bash
 ./main.sh
 ```
 
-## Project Development Plan
+## Features
 
-The project is developed incrementally through the following phases:
+### Main Menu
 
-- [ ] **Phase 1:** Project setup and architecture.
-- [ ] **Phase 2:** Database management operations.
-- [ ] **Phase 3:** Table management operations.
-- [ ] **Phase 4:** CRUD operations on table records.
-- [ ] **Phase 5:** Data validation and error handling.
-- [ ] **Phase 6:** Testing and CLI improvements.
+| Option | Description |
+|---|---|
+| Create Database | Creates a new database |
+| List Databases | Shows all databases |
+| Connect To Database | Opens the table menu of a database |
+| Drop Database | Deletes a database and all its tables, after confirmation |
+| Exit | Closes the program |
 
-### Bonus Features
+### Table Menu
 
-- [ ] SQL command interpreter to execute SQL-like statements instead of navigating menus.
-- [ ] GUI interface to provide a graphical alternative to the CLI.
+| Option | Description |
+|---|---|
+| Create Table | Defines columns, their types and the primary key |
+| List Tables | Shows all tables in the database |
+| Drop Table | Deletes a table and its data, after confirmation |
+| Insert into Table | Adds one row |
+| Select From Table | Shows all rows, or rows where a column equals a value |
+| Delete From Table | Deletes one row by its primary key, after confirmation |
+| Update Row | Changes one column of the row with a given primary key |
+| Back to Main Menu | Returns to the Main Menu |
 
-## Design Considerations
+## Project Structure
 
-- Databases are stored locally as directories.
-- Relative paths are used to ensure portability.
-- Table metadata and raw records are stored separately.
-- Database and table operations are implemented using reusable Bash functions.
-- Input validation is performed before modifying stored data.
-- The first column is treated as the primary key.
+```
+DBMS_using_bash/
+├── main.sh               # Entry point and Main Menu
+├── database_manager.sh   # Database operations
+├── table_manager.sh      # Table Menu and table operations
+├── record_manager.sh     # Insert, select, delete, update
+├── validation.sh         # Input checks
+├── display.sh            # Messages and input helpers
+└── databases/            # All stored data
+```
 
-## Future Improvements
+## Storage Format
 
-Potential enhancements include:
+```
+databases/
+└── <database_name>/
+    └── <table_name>/
+        ├── metadata
+        └── data
+```
 
-- Support for conditional queries using `WHERE`.
-- Support for selecting specific columns.
-- Sorting and filtering records.
-- More data types and constraints.
-- Improved CSV parsing and handling of special characters.
-- SQL command support.
-- Graphical user interface.
+`metadata` describes the table:
 
----
+```
+table_name=students
+cols_count=3
+cols_names=id:name:age
+cols_types=int:string:int
+primary_key=id
+```
 
-**Project:** Bash Shell Script Database Management System (DBMS)  
-**Language:** Bash  
-**Storage:** CSV + Metadata Files  
-**Interface:** Command-Line Interface (CLI)
+`data` holds one record per line, with fields separated by `:`
+
+```
+1:Ali:21
+2:Mona:22
+```
+
+## Validation Rules
+
+- Database, table and column names start with a letter, followed by letters, digits or `_` (maximum 64 characters).
+- A table has 1 to 20 columns, with unique names.
+- Column types are `int` or `string`.
+- Values cannot be empty or contain `:`.
+- Primary key values are unique.
+- Integers are stored without leading zeros (`007` becomes `7`).
+
+## Limitations
+
+- It is designed for one user at a time, because there is no file locking.
+- There are no `NULL` values.
+- Select filters by one column and supports equality only.able has a metadata file that stores its schema information:
