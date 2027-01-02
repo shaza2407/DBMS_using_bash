@@ -1,0 +1,5 @@
+table_name=banana
+cols_count=3
+cols_names=id:name:age
+cols_types=int:string:int
+primary_key=id
