@@ -9,5 +9,5 @@ print_info()    { printf '%s\n' "$1"; }
 # Usage: read_input "Prompt: " variable_name
 # Exits cleanly on Ctrl+D, so menu loops never spin forever.
 read_input() {
-    read -r -p "$1" "$2" || { echo; exit 0; }
+    read -e -r -p "$1" "$2" || { echo; exit 0; }
 }

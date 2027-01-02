@@ -27,6 +27,10 @@ validate_value() {
         print_error "Value cannot contain ':'."
         return 1
     fi
+    if [[ "$value" == *[[:cntrl:]]* ]]; then
+        print_error "Value cannot contain control characters."
+        return 1
+    fi
     if [[ "$type" == "int" ]]; then
         if ! [[ "$value" =~ ^(-?)0*([0-9]+)$ ]]; then
             print_error "Value must be an integer."
