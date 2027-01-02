@@ -5,7 +5,7 @@
 ask_database_name() {
     read_input "Database name: " DB_NAME
     if ! is_valid_name "$DB_NAME"; then
-        print_error "Invalid name. Start with a letter or _; use letters, digits or _."
+        print_error "Invalid name. Start with a letter; use letters, digits or _."
         return 1
     fi
 }
