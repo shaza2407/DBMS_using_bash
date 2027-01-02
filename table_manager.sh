@@ -43,6 +43,10 @@ ask_existing_table() {
 # Reads metadata into COL_COUNT, COL_NAMES, COL_TYPES and PK_INDEX (0-based).
 load_metadata() {
     local key value pk="" i
+    if [[ ! -f "$TABLE_DIR/data" ]]; then
+        print_error "Data file of '$TABLE_NAME' is missing."
+        return 1
+    fi
     COL_COUNT=0; COL_NAMES=(); COL_TYPES=(); PK_INDEX=-1
     while IFS='=' read -r key value; do
         case "$key" in
